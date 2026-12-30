@@ -1,0 +1,33 @@
+{
+  "Blood main with host": {
+    "prefix": "bmain",
+    "body": [
+      "pub fn main() fails { std.sys.IoError } {",
+      "    provide { std.sys.Host } {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "Blood main entry that provides the Host layer"
+  },
+  "Blood test block": {
+    "prefix": "btest",
+    "body": [
+      "test \"${1:what it checks}\" {",
+      "    assert ${2:true}",
+      "}"
+    ],
+    "description": "A Blood test block"
+  },
+  "Blood package manifest": {
+    "prefix": "bpackage",
+    "body": [
+      "Package {",
+      "    name: \"${1:app}\"",
+      "    src: \".\"",
+      "    entry: \"${1:app}.main\"",
+      "}"
+    ],
+    "description": "Minimal Blood package.blood manifest"
+  }
+}

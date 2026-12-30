@@ -1,0 +1,56 @@
+{
+  "Blood main with host": {
+    "scope": "blood",
+    "prefix": "bmain",
+    "body": [
+      "pub fn main() fails { std.sys.IoError } {",
+      "    provide { std.sys.Host } {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "Blood main entry that provides the Host layer"
+  },
+  "Blood test block": {
+    "scope": "blood",
+    "prefix": "btest",
+    "body": [
+      "test \"${1:what it checks}\" {",
+      "    assert ${2:true}",
+      "}"
+    ],
+    "description": "A Blood test block"
+  },
+  "Blood package manifest": {
+    "scope": "blood",
+    "prefix": "bpackage",
+    "body": [
+      "Package {",
+      "    name: \"${1:app}\"",
+      "    src: \".\"",
+      "    entry: \"${1:app}.main\"",
+      "}"
+    ],
+    "description": "Minimal Blood package.blood manifest"
+  },
+  "Blood seeded test": {
+    "scope": "blood",
+    "prefix": "bseeded",
+    "body": [
+      "test \"${1:what it checks}\" (seed: u64) {",
+      "    assert ${2:true}",
+      "}"
+    ],
+    "description": "A Blood property test that runs seeds 0-7"
+  },
+  "Blood fallible function": {
+    "scope": "blood",
+    "prefix": "bfails",
+    "body": [
+      "pub fn ${1:name}(${2:x}: ${3:u64}) -> ${4:u64} fails { ${5:std.Malformed} } {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "A Blood function with a fails row"
+  }
+}
