@@ -2,7 +2,7 @@
 
 <img src="docs/banner.svg" alt="transfuse — Editor snippets, straight into the vein." width="100%">
 
-[![version](https://img.shields.io/badge/version-0.1.0-0d9488?style=flat-square)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.2.0-0d9488?style=flat-square)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
 [![language](https://img.shields.io/badge/language-Blood-0d9488?style=flat-square)](https://github.com/anomalyco/blood)
 [![tests](https://img.shields.io/badge/tests-passing-2ea043?style=flat-square)](#tests)
@@ -24,6 +24,7 @@ Editor snippets and a one-screen quick card for the [Blood](https://github.com/a
 | --- | --- |
 | `blood.code-snippets` | Five VS Code snippets scoped to `blood`: `bmain`, `btest`, `bpackage`, `bseeded`, `bfails` |
 | `blood.snippets.json` | Three-snippet JSON version (`bmain`, `btest`, `bpackage`) for other editors |
+| `blood.std.code-snippets` | VS Code snippet set for the `std` patterns: `bjson`, `bbytes`, `bvec`, `bfails`, `bprovide` |
 | `SKILL.md` | The one-screen quick card: "write this, not that" and the finish gate |
 | `docs/banner.svg`, `docs/logo.svg` | Project mark and banner |
 
@@ -34,6 +35,13 @@ Editor snippets and a one-screen quick card for the [Blood](https://github.com/a
 3. Save; type a prefix in a `.blood` file and press Tab.
 
 No extension install is needed; the grammar in the upstream `editors/textmate/` folder provides `blood` syntax highlighting.
+
+## Zed and Neovim
+
+Both editors in the upstream repo already ship Blood support (`editors/zed/`, `editors/nvim/` — filetype detection, indent and tree-sitter queries). Snippets are not part of them:
+
+- **Zed** — no snippet file is loaded per language in the way VS Code does it; paste the `blood.code-snippets` bodies into the Zed `snippets` (`Cmd+K Cmd+S`) with a `blood` scope, or keep `SKILL.md` open and copy from it. Zed's language server is `blood lsp`.
+- **Neovim** — with luSnip: add `blood.code-snippets` as a VS Code snippet source (`luasnip.loaders.from_vscode`) for `blood`, or with nvim-snippets copy the JSON into `snippets/blood.json`. Completion from `blood lsp` is not available yet; the snippets cover the common forms.
 
 ## What the upstream repo already covers
 
@@ -81,7 +89,7 @@ $ python3 -c 'import json; d=json.load(open("blood.code-snippets")); print(len(d
 - **Issues and questions:** open an [issue](https://github.com/Mr-Process/transfuse/issues).
 - **Contributing:** fork the repo, work on a branch, run `python3 -m json.tool` on both JSON files, and open a pull request.
 - **Maintainer:** NovaTerra Ventures LLC ([Mr-Process](https://github.com/Mr-Process)).
-- **Status:** v0.1.0, built on Blood 0.0.26. Blood is pre-alpha, so expect the language to move before 1.0.
+- **Status:** v0.2.0, built on Blood 0.0.26. Blood is pre-alpha, so expect the language to move before 1.0.
 
 ## License
 

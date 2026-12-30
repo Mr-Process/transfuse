@@ -1,0 +1,52 @@
+{
+  "Blood std json decode": {
+    "scope": "blood",
+    "prefix": "bjson",
+    "body": [
+      "let value = std.json.decode<${1:Type}>(text)?",
+      "${0}"
+    ],
+    "description": "Decode JSON text into a @derive(std.Json) type"
+  },
+  "Blood std bytes buffer": {
+    "scope": "blood",
+    "prefix": "bbytes",
+    "body": [
+      "let b = std.bytes.Bytes.new()",
+      "b.push_byte(${1:0}u8)",
+      "${0}"
+    ],
+    "description": "A std.bytes.Bytes buffer with a pushed byte"
+  },
+  "Blood std vec with capacity": {
+    "scope": "blood",
+    "prefix": "bvec",
+    "body": [
+      "let xs: Vec<${1:u64}> = Vec.new()",
+      "${0}"
+    ],
+    "description": "An empty Vec with an explicit element type"
+  },
+  "Blood std errors": {
+    "scope": "blood",
+    "prefix": "bfails",
+    "body": [
+      "pub fn ${1:name}(${2}) -> ${3:u64} fails { ${4:std.sys.IoError} } {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "A function with an explicit effects row"
+  },
+  "Blood std test provide": {
+    "scope": "blood",
+    "prefix": "bprovide",
+    "body": [
+      "test \"${1:what it checks}\" {",
+      "    provide { ${2:std.sys.Host} } {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "A test that provides a host layer"
+  }
+}
